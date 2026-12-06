@@ -58,3 +58,28 @@ default bridge (as in `docker-compose.yml`) and isolate egress at the router.
 
 Target images belong to their respective projects (OWASP, VulnHub authors, etc.).
 This repo only contains the orchestration + notes.
+
+## Practice boxes (VulnHub)
+
+Import flow: download the `.ova` via the browser, `tar tf` to verify it lists
+`.ovf` + `.vmdk`, then VMM -> Create > Import > from OVA (Machine type PC,
+Legacy BIOS, Autostart No). Power on, find it from the attacker with
+`sudo nmap -sn <LAN>/24`, and go.
+
+| Box | Focus | Link |
+|-----|-------|------|
+| Basic Pentesting: 1 | Web -> shell -> privesc (beginner) | https://www.vulnhub.com/entry/basic-pentesting-1,216/ |
+| Mr-Robot: 1 | WordPress -> shell -> SUID nmap | https://www.vulnhub.com/entry/mr-robot-1,151/ |
+| Stapler: 1 | Many foothold paths, enumeration | https://www.vulnhub.com/entry/stapler-1,150/ |
+| SickOs: 1.2 | Web upload -> cron privesc | https://www.vulnhub.com/entry/sickos-12,144/ |
+| DC-1 | Drupal -> exploit -> SUID find | https://www.vulnhub.com/entry/dc-1,292/ |
+| DC-2 | WP + rbash escape + git privesc | https://www.vulnhub.com/entry/dc-2,311/ |
+| DC-3..DC-9 | One distinct technique each | https://www.vulnhub.com/?q=DC |
+
+> Always `tar tf` the download first — some boxes ship as `.rar`/`.zip`, and a bad
+> curl URL silently saves an HTML page.
+
+## Writeups
+
+Per-box writeups live in [`writeups/`](writeups/). Copy `writeups/TEMPLATE.md`
+to `writeups/<box-name>.md` and fill it in as you go.
