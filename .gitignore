@@ -1,0 +1,6 @@
+# nothing sensitive should live here; keep captures/keys out
+*.ova
+*.vmdk
+*.pcap*
+cracked.txt
+keys/
