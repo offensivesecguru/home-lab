@@ -5,6 +5,10 @@ on a Synology NAS, attacked from a Kali VM over the LAN. No paid platforms.
 
 > Only ever attack targets you own or are explicitly authorized to test.
 
+## Network
+
+The lab runs on an all-UniFi segmented home network (UDM-Pro, Pro Max 24 PoE, U7 Pro, 4 VLANs). Build docs, firewall policy and segmentation tests: **[home-network/](home-network/README.md)**
+
 ## Components
 
 | Target | How it runs | Purpose |
